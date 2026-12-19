@@ -11,13 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('dosen', function (Blueprint $table) {
+        Schema::create('prodi', function (Blueprint $table) {
             $table->id();
-            $table->string('nidn', 20)->unique();
-            $table->string('nama', 100);
-            $table->enum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
-            $table->string('email', 100)->nullable();
-            $table->string('prodi', 100);
+            $table->string('nama_prodi', 100)->unique();
             $table->timestamps();
         });
     }
@@ -27,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('dosen');
+        Schema::dropIfExists('prodi');
     }
 };
