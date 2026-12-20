@@ -8,90 +8,72 @@ use Illuminate\Validation\Rule;
 
 class DosenController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Menampilkan data dosen
     public function index()
     {
-        $dosen = Dosen::orderBy('nama')->get();
+        $dosens = Dosen::withCount('matakuliahs')
+            ->orderBy('nama_dosen')
+            ->get();
 
-        return view('dosen.index', compact('dosen'));
+        return view('dosen.index', compact('dosens'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Form tambah dosen
     public function create()
     {
         return view('dosen.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Simpan data dosen
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
-            'nidn' => 'required|unique:dosen,nidn|max:20',
-            'nama' => 'required|max:100',
-            'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
-            'email' => 'nullable|email|max:100',
-            'prodi' => 'required|max:100',
+        $validated = $request->validate([
+            'nidn' => 'required|max:20|unique:dosens,nidn',
+            'nama_dosen' => 'required|max:100',
         ]);
 
-        Dosen::create($validatedData);
+        Dosen::create($validated);
 
         return redirect()->route('dosen.index')
-            ->with('success', 'Dosen berhasil ditambahkan.');
+            ->with('success', 'Data dosen berhasil ditambahkan!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Dosen $dosen)
-    {
-        return view('dosen.show', compact('dosen'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // Form edit dosen
     public function edit(Dosen $dosen)
     {
         return view('dosen.edit', compact('dosen'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // Update data dosen
     public function update(Request $request, Dosen $dosen)
     {
-        $validatedData = $request->validate([
+        $validated = $request->validate([
             'nidn' => [
                 'required',
                 'max:20',
-                Rule::unique('dosen')->ignore($dosen->id)
+                Rule::unique('dosens', 'nidn')->ignore($dosen->id),
             ],
-            'nama' => 'required|max:100',
-            'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
-            'email' => 'nullable|email|max:100',
-            'prodi' => 'required|max:100',
+            'nama_dosen' => 'required|max:100',
         ]);
 
-        $dosen->update($validatedData);
+        $dosen->update($validated);
 
         return redirect()->route('dosen.index')
-            ->with('success', 'Dosen berhasil diperbarui.');
+            ->with('success', 'Data dosen berhasil diperbarui!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Hapus dosen
     public function destroy(Dosen $dosen)
     {
+        // Dosen yang masih mengampu mata kuliah tidak boleh dihapus
+        if ($dosen->matakuliahs()->exists()) {
+            return redirect()->route('dosen.index')
+                ->with('error', 'Dosen tidak dapat dihapus karena masih mengampu mata kuliah.');
+        }
+
         $dosen->delete();
 
         return redirect()->route('dosen.index')
-            ->with('success', 'Dosen berhasil dihapus.');
+            ->with('success', 'Data dosen berhasil dihapus!');
     }
 }

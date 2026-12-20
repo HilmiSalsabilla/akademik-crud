@@ -6,39 +6,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('matakuliah', function (Blueprint $table) {
-           $table->id();
+        Schema::create('matakuliahs', function (Blueprint $table) {
+            $table->id();
 
-            // Relasi ke tabel prodi
+            // Relasi ke tabel prodis
             $table->foreignId('prodi_id')
-                ->constrained('prodi')
+                ->constrained('prodis')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
 
-            // Relasi ke tabel dosen
+            // Relasi ke tabel dosens
             $table->foreignId('dosen_id')
-                ->constrained('dosen')
+                ->constrained('dosens')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
 
             $table->string('kode_mk', 20)->unique();
             $table->string('nama_mk', 100);
             $table->integer('sks');
-            $table->integer('semester');    
+            $table->integer('semester');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('matakuliah');
+        Schema::dropIfExists('matakuliahs');
     }
 };

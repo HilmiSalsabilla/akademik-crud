@@ -27,44 +27,44 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show">
+                {{ session('error') }}
+                <button type="button" class="close" data-dismiss="alert">
+                    &times;
+                </button>
+            </div>
+        @endif
+
         <div class="table-responsive">
             <table class="table table-bordered table-striped">
                 <thead class="bg-primary text-white">
                     <tr>
                         <th width="5%">No</th>
                         <th>NIDN</th>
-                        <th>Nama</th>
-                        <th>Jenis Kelamin</th>
-                        <th>Email</th>
-                        <th>Prodi</th>
-                        <th width="17%">Aksi</th>
+                        <th>Nama Dosen</th>
+                        <th>Jumlah Mata Kuliah</th>
+                        <th width="15%">Aksi</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse($dosen as $dsn)
+                    @forelse($dosens as $item)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $dsn->nidn }}</td>
-                            <td>{{ $dsn->nama }}</td>
-                            <td>{{ $dsn->jenis_kelamin }}</td>
-                            <td>{{ $dsn->email ?? '-' }}</td>
-                            <td>{{ $dsn->prodi }}</td>
+                            <td>{{ $item->nidn }}</td>
+                            <td>{{ $item->nama_dosen }}</td>
+                            <td>{{ $item->matakuliahs_count }}</td>
                             <td>
-                                <a href="{{ route('dosen.show', $dsn->id) }}"
-                                   class="btn btn-info btn-sm">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-
-                                <a href="{{ route('dosen.edit', $dsn->id) }}"
+                                <a href="{{ route('dosen.edit', $item->id) }}"
                                    class="btn btn-warning btn-sm">
                                     <i class="fas fa-edit"></i>
                                 </a>
 
-                                <form action="{{ route('dosen.destroy', $dsn->id) }}"
+                                <form action="{{ route('dosen.destroy', $item->id) }}"
                                       method="POST"
                                       class="d-inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus data dosen ini?')">
+                                      onsubmit="return confirm('Yakin ingin menghapus dosen ini?')">
                                     @csrf
                                     @method('DELETE')
 
@@ -76,8 +76,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center">
-                                Belum ada data dosen.
+                            <td colspan="5" class="text-center">
+                                Data dosen belum tersedia.
                             </td>
                         </tr>
                     @endforelse
