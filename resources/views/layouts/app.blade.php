@@ -87,6 +87,13 @@
                             <p>Data Mata Kuliah</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="{{ route('transaksi.index') }}"
+                           class="nav-link {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-clipboard-list"></i>
+                            <p>Transaksi KRS</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
